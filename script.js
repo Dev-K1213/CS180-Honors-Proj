@@ -377,7 +377,208 @@ public class Main {
         System.out.println(Counter.total);
     }
 }`
+},
+
+{
+    title: "Inheritance and Method Overriding",
+    description: "Both languages support inheritance, but Java requires explicit class relationships and method signatures. Java also uses access modifiers and @Override to help enforce correct overriding.",
+
+    misconception: "I can override a parent method in Java just as flexibly as I can in Python.",
+
+    takeaway: "Java requires compatible method signatures when overriding methods. The @Override annotation helps the compiler detect mistakes.",
+
+    pythonCode: `class Animal:
+    def speak(self):
+        print("Animal sound")
+
+class Dog(Animal):
+    def speak(self):
+        print("Bark")
+
+animal = Dog()
+animal.speak()`,
+
+    javaCode: `class Animal {
+    void speak() {
+        System.out.println("Animal sound");
+    }
 }
+
+class Dog extends Animal {
+    @Override
+    void speak() {
+        System.out.println("Bark");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Animal animal = new Dog();
+        animal.speak();
+    }
+}`
+},
+
+
+{
+    title: "Checked vs. Unchecked Exceptions",
+    description: "Python allows exceptions to propagate without declaring them. Java distinguishes checked exceptions, which must be caught or declared, from unchecked exceptions, which do not have that requirement.",
+
+    misconception: "I can call any method that might fail without handling its exceptions.",
+
+    takeaway: "Java's compiler enforces handling of checked exceptions, encouraging developers to account for certain failure conditions.",
+
+    pythonCode: `def read_file():
+    file = open("data.txt", "r")
+    contents = file.read()
+    file.close()
+    return contents
+
+try:
+    print(read_file())
+except FileNotFoundError:
+    print("File not found")`,
+
+    javaCode: `import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        try {
+            Scanner input = new Scanner(
+                new File("data.txt")
+            );
+
+            while (input.hasNextLine()) {
+                System.out.println(input.nextLine());
+            }
+
+            input.close();
+
+        } catch (FileNotFoundException e) {
+            System.out.println("File not found");
+        }
+    }
+}`
+},
+
+
+{
+    title: "Generics and Type Erasure",
+    description: "Python lists can contain values of different types. Java generics let collections enforce a particular reference type at compile time. Java implements generics through type erasure, so generic type information is generally not available at runtime.",
+
+    misconception: "An ArrayList is just like a Python list and can hold anything without considering its type.",
+
+    takeaway: "Use generics such as ArrayList<String> to enforce type safety. Java checks generic types during compilation, but generally erases those type parameters at runtime.",
+
+    pythonCode: `values = [10, "hello", 3.14, True]
+
+for value in values:
+    print(value, type(value))`,
+
+    javaCode: `import java.util.ArrayList;
+
+public class Main {
+    public static void main(String[] args) {
+        ArrayList<String> names = new ArrayList<>();
+
+        names.add("Alice");
+        names.add("Bob");
+
+        // This will not compile:
+        // names.add(42);
+
+        for (String name : names) {
+            System.out.println(name);
+        }
+    }
+}`
+},
+
+
+{
+    title: "Static Binding vs. Dynamic Dispatch",
+    description: "Python methods are dynamically dispatched based on the object's actual class. Java instance methods support dynamic dispatch, but static methods are resolved using the declared reference type.",
+
+    misconception: "If a child class defines a method with the same name as its parent, Java always executes the child's version.",
+
+    takeaway: "Overridden instance methods use runtime polymorphism. Static methods are hidden rather than overridden and are resolved using the reference's declared type.",
+
+    pythonCode: `class Parent:
+    def show(self):
+        print("Parent")
+
+class Child(Parent):
+    def show(self):
+        print("Child")
+
+obj = Child()
+obj.show()`,
+
+    javaCode: `class Parent {
+    static void show() {
+        System.out.println("Parent");
+    }
+}
+
+class Child extends Parent {
+    static void show() {
+        System.out.println("Child");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Parent obj = new Child();
+
+        obj.show();
+        Child.show();
+    }
+}`
+},
+
+
+{
+    title: "Equality, Hashing, and Object Identity",
+    description: "Python classes can customize equality with __eq__. Java classes can customize equality with equals() and hashCode(). Without overriding equals(), Java compares object identity by default.",
+
+    misconception: "Two Java objects with identical fields are automatically equal, just like dictionaries or lists with the same contents.",
+
+    takeaway: "Override equals() to define logical equality and hashCode() consistently when objects will be used in hash-based collections such as HashMap and HashSet.",
+
+    pythonCode: `class Student:
+    def __init__(self, name):
+        self.name = name
+
+    def __eq__(self, other):
+        return isinstance(other, Student) and self.name == other.name
+
+a = Student("Alex")
+b = Student("Alex")
+
+print(a == b)
+print(a is b)`,
+
+    javaCode: `class Student {
+    String name;
+
+    Student(String name) {
+        this.name = name;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Student a = new Student("Alex");
+        Student b = new Student("Alex");
+
+        System.out.println(a == b);
+        System.out.println(a.equals(b));
+    }
+}`
+}
+
 
 
 ];
