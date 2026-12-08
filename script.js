@@ -421,50 +421,6 @@ public class Main {
 
 
 {
-    title: "Checked vs. Unchecked Exceptions",
-    description: "Python allows exceptions to propagate without declaring them. Java distinguishes checked exceptions, which must be caught or declared, from unchecked exceptions, which do not have that requirement.",
-
-    misconception: "I can call any method that might fail without handling its exceptions.",
-
-    takeaway: "Java's compiler enforces handling of checked exceptions, encouraging developers to account for certain failure conditions.",
-
-    pythonCode: `def read_file():
-    file = open("data.txt", "r")
-    contents = file.read()
-    file.close()
-    return contents
-
-try:
-    print(read_file())
-except FileNotFoundError:
-    print("File not found")`,
-
-    javaCode: `import java.io.File;
-import java.io.FileNotFoundException;
-import java.util.Scanner;
-
-public class Main {
-    public static void main(String[] args) {
-        try {
-            Scanner input = new Scanner(
-                new File("data.txt")
-            );
-
-            while (input.hasNextLine()) {
-                System.out.println(input.nextLine());
-            }
-
-            input.close();
-
-        } catch (FileNotFoundException e) {
-            System.out.println("File not found");
-        }
-    }
-}`
-},
-
-
-{
     title: "Generics and Type Erasure",
     description: "Python lists can contain values of different types. Java generics let collections enforce a particular reference type at compile time. Java implements generics through type erasure, so generic type information is generally not available at runtime.",
 
