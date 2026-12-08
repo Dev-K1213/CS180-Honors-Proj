@@ -1,0 +1,248 @@
+Coding Quiz — Answer Key
+
+1. Primitive Types vs. Objects
+
+    int age = 18;
+    String name = "Alex";
+
+    System.out.println(age);
+    System.out.println(name);
+
+2. Pass-by-Value vs. Object References
+
+    static void change(ArrayList<Integer> numbers) {
+        numbers.add(4);
+
+        // Reassigning this parameter does not change
+        // the original ArrayList reference.
+        numbers = new ArrayList<>();
+        numbers.add(100);
+    }
+
+3. Mutability and Immutable Objects
+
+    String word = "hello";
+    word = word + " Programming";
+
+    ArrayList<Integer> numbers = new ArrayList<>();
+    numbers.add(1);
+    numbers.add(2);
+    numbers.add(3);
+    numbers.add(4);
+
+    System.out.println(word);
+    System.out.println(numbers);
+
+4. Variable Scope and Braces
+
+    String message = "";
+
+    if (true) {
+        message = "Hello";
+    }
+
+    System.out.println(message);
+
+Declare the variable outside the block if you need to access it
+afterward.
+
+5. Default Values and Null
+
+    class Example {
+        int number;
+        String name;
+
+        public static void main(String[] args) {
+            Example example = new Example();
+
+            System.out.println(example.number); // 0
+            System.out.println(example.name);   // null
+        }
+    }
+
+6. Integer vs. Floating-Point Types
+
+    long population = 9000000000L;
+    double average = 5.5;
+
+    System.out.println(population);
+    System.out.println(average);
+
+7. Method Overloading
+
+    static void describe(int value) {
+        System.out.println(value);
+    }
+
+    static void describe(String value) {
+        System.out.println(value);
+    }
+
+    static void describe(int[] value) {
+        System.out.println(java.util.Arrays.toString(value));
+    }
+
+    public static void main(String[] args) {
+        describe(10);
+        describe("hello");
+        describe(new int[]{1, 2, 3});
+    }
+
+8. Checked vs. Unchecked Exceptions
+
+    import java.io.IOException;
+    import java.io.StringReader;
+    import java.io.BufferedReader;
+
+    static String readInput() throws IOException {
+        BufferedReader reader =
+            new BufferedReader(new StringReader("Java"));
+
+        return reader.readLine();
+    }
+
+    public static void main(String[] args) {
+        try {
+            System.out.println(readInput());
+        } catch (IOException e) {
+            System.out.println("Error reading input");
+        }
+    }
+
+9. Inheritance and Super
+
+    class Animal {
+        String name;
+
+        Animal(String name) {
+            this.name = name;
+        }
+    }
+
+    class Dog extends Animal {
+        Dog(String name) {
+            super(name);
+        }
+    }
+
+10. Static vs. Instance Members
+
+    class Counter {
+        static int total = 0;
+        int count = 0;
+
+        Counter() {
+            total++;
+        }
+    }
+
+    public static void main(String[] args) {
+        Counter a = new Counter();
+        Counter b = new Counter();
+
+        a.count++;
+
+        System.out.println(a.count);       // 1
+        System.out.println(b.count);       // 0
+        System.out.println(Counter.total); // 2
+    }
+
+11. Inheritance and Method Overriding
+
+    class Animal {
+        void speak() {
+            System.out.println("Animal sound");
+        }
+    }
+
+    class Dog extends Animal {
+        @Override
+        void speak() {
+            System.out.println("Bark");
+        }
+    }
+
+    public static void main(String[] args) {
+        Animal animal = new Dog();
+        animal.speak();
+    }
+
+12. Generics and Type Erasure
+
+    import java.util.ArrayList;
+
+    public static void main(String[] args) {
+        ArrayList<String> names = new ArrayList<>();
+
+        names.add("Alice");
+        names.add("Bob");
+
+        for (String name : names) {
+            System.out.println(name);
+        }
+    }
+
+13. Static Binding vs. Dynamic Dispatch
+
+    class Parent {
+        static void show() {
+            System.out.println("Parent");
+        }
+
+        void speak() {
+            System.out.println("Parent speaks");
+        }
+    }
+
+    class Child extends Parent {
+        static void show() {
+            System.out.println("Child");
+        }
+
+        @Override
+        void speak() {
+            System.out.println("Child speaks");
+        }
+    }
+
+    public static void main(String[] args) {
+        Parent obj = new Child();
+
+        obj.show();  // Parent: static method is resolved using the declared type
+        obj.speak(); // Child: overridden instance method uses dynamic dispatch
+    }
+
+14. Equality, Hashing, and Object Identity
+
+    import java.util.Objects;
+
+    class Student {
+        String name;
+
+        Student(String name) {
+            this.name = name;
+        }
+
+        @Override
+        public boolean equals(Object obj) {
+            if (this == obj) {
+                return true;
+            }
+
+            if (!(obj instanceof Student)) {
+                return false;
+            }
+
+            Student other = (Student) obj;
+            return Objects.equals(this.name, other.name);
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(name);
+        }
+    }
+
+
+-   For challenge 8, the IOException import and method declaration are
+    required because readLine() can throw a checked exception.

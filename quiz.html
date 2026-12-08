@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>Python → Java | Knowledge Check</title>
+    <title>Python → Java | Coding Challenge</title>
 
     <link rel="stylesheet" href="style.css">
     <script src="quiz.js" defer></script>
@@ -13,14 +13,14 @@
 
 <body>
     <header class="site-header">
-        <p class="eyebrow">PYTHON -> JAVA FIELD GUIDE</p>
+        <p class="eyebrow">PYTHON → JAVA FIELD GUIDE</p>
 
-        <h1>Knowledge Check</h1>
+        <h1>Java Coding Challenge</h1>
 
         <p class="intro">
-            Test your understanding of the differences between
-            Python and Java. See how well you can avoid common
-            negative transfer traps.
+            Put your understanding of Java to the test.
+            Complete each coding challenge, run your solution,
+            and see whether it passes the test cases.
         </p>
 
         <a href="index.html" class="quiz-back-link">
@@ -31,7 +31,7 @@
     <main class="quiz-container">
 
         <div class="quiz-info">
-            <span id="question-count">Question 1 of 10</span>
+            <span id="question-count">Challenge 1 of 14</span>
             <span id="score">Score: 0</span>
         </div>
 
@@ -40,26 +40,63 @@
         </div>
 
         <section id="quiz-content">
+
             <h2 id="question"></h2>
 
-            <div id="options"></div>
+            <p id="description"></p>
+
+            <div class="coding-editor">
+                <div class="editor-header">
+                    <span>Java</span>
+                </div>
+
+                <textarea
+                    id="code-editor"
+                    spellcheck="false"
+                    autocapitalize="off"
+                    autocomplete="off"
+                    aria-label="Java code editor"
+                ></textarea>
+            </div>
+
+            <div class="coding-buttons">
+                <button id="run-button">
+                    ▶ Run Code
+                </button>
+
+                <button id="reset-button" class="secondary-button">
+                    Reset Code
+                </button>
+            </div>
+
+            <div class="output-container">
+                <h3>Output</h3>
+                <pre id="output">Your program's output will appear here.</pre>
+            </div>
 
             <div id="feedback" class="quiz-feedback"></div>
 
+            <div id="hint-container">
+                <button id="hint-button" class="secondary-button">
+                    Show Hint
+                </button>
+                <p id="hint" hidden></p>
+            </div>
+
             <button id="next-button" disabled>
-                Next Question →
+                Next Challenge →
             </button>
+
         </section>
 
         <section id="results" class="quiz-results" hidden>
-            <h2>Quiz Complete!</h2>
+            <h2>Coding Challenge Complete!</h2>
 
             <p id="final-score"></p>
-
             <p id="final-message"></p>
 
             <button id="restart-button">
-                Retake Quiz
+                Try Again
             </button>
 
             <a href="index.html" class="quiz-back-link">
