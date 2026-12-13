@@ -1,9 +1,8 @@
-
-// 1. LESSON DATA
+//Lesson data:
 // Each object in this array represents one Python-to-Java
 // programming concept that students can learn about.
 //
-// Each lesson contain information such as:
+// Each lesson contain information this info:
 // - title: The name of the concept
 // - description: An explanation of the concept
 // - pythonCode: An example written in Python
@@ -539,135 +538,389 @@ public class Main {
 
 ];
 
+//LEARNING PATH DATA
+
+const MODULES = [
+    {
+        title: "Module 1: Java Foundations",
+        description: "Learn how Java handles data, variables, and references.",
+        start: 0,
+        end: 4
+    },
+    {
+        title: "Module 2: Working with Java",
+        description: "Explore numbers, methods, and exception handling.",
+        start: 4,
+        end: 8
+    },
+    {
+        title: "Module 3: Object-Oriented Programming",
+        description: "Understand classes, inheritance, and polymorphism.",
+        start: 8,
+        end: 11
+    },
+    {
+        title: "Module 4: Advanced Java Concepts",
+        description: "Explore generics, method dispatch, and object equality.",
+        start: 11,
+        end: 14
+    }
+];
+
+//Lesson Arrays
+const LESSON_DETAILS = [
+    {
+        objectives: [
+            "Identify Java primitive and reference types.",
+            "Understand how Java differs from Python's type system.",
+            "Recognize when a value is an object."
+        ],
+        practice: "Declare an int, a double, a boolean, and a String. Print each variable and identify its type."
+    },
+    {
+        objectives: [
+            "Understand how Java passes arguments to methods.",
+            "Distinguish an object from the reference pointing to it.",
+            "Explain why reassigning a parameter does not replace the caller's variable."
+        ],
+        practice: "Write a method that adds an element to an ArrayList, then reassigns its parameter. Observe what happens to the original list."
+    },
+    {
+        objectives: [
+            "Distinguish mutable and immutable objects.",
+            "Understand why Java Strings cannot be changed in place.",
+            "Recognize the difference between modifying and reassigning an object."
+        ],
+        practice: "Create a String and an ArrayList. Change both and observe which operations modify an existing object."
+    },
+    {
+        objectives: [
+            "Understand Java block scope.",
+            "Identify where local variables can be accessed.",
+            "Compare Python indentation with Java braces."
+        ],
+        practice: "Declare a variable inside an if block. Try accessing it outside the block and observe the compiler behavior."
+    },
+    {
+        objectives: [
+            "Understand Java's default field values.",
+            "Distinguish null from primitive values.",
+            "Explain why local variables must be initialized."
+        ],
+        practice: "Create a class with an int, double, boolean, and String field. Print their default values."
+    },
+    {
+        objectives: [
+            "Understand the differences between int, long, float, and double.",
+            "Explain integer division.",
+            "Use casting to control numeric calculations."
+        ],
+        practice: "Calculate 5 divided by 2 and make sure the result is 2.5 rather than 2."
+    },
+    {
+        objectives: [
+            "Understand Java method signatures.",
+            "Learn how method overloading works.",
+            "Recognize how Java selects an overloaded method."
+        ],
+        practice: "Create two methods named calculateArea: one that accepts an int and another that accepts a double."
+    },
+    {
+        objectives: [
+            "Understand checked and unchecked exceptions.",
+            "Learn how try-catch works in Java.",
+            "Use throws to declare a checked exception."
+        ],
+        practice: "Write a method that reads a file and handles a possible FileNotFoundException."
+    },
+    {
+        objectives: [
+            "Understand parent and child classes.",
+            "Use extends to inherit from another class.",
+            "Use super to call a parent constructor."
+        ],
+        practice: "Create a Vehicle class and a Car subclass. Give Vehicle a constructor that accepts a name."
+    },
+    {
+        objectives: [
+            "Understand static and instance variables.",
+            "Learn what belongs to a class versus an individual object.",
+            "Recognize when to use static methods."
+        ],
+        practice: "Create a Counter class with a static variable that tracks the number of objects created."
+    },
+    {
+        objectives: [
+            "Understand method overriding.",
+            "Use the @Override annotation.",
+            "Explain polymorphism using parent-class references."
+        ],
+        practice: "Create an Animal class and Dog and Cat subclasses that override a speak() method."
+    },
+    {
+        objectives: [
+            "Understand why Java uses generics.",
+            "Use generic collections to enforce type safety.",
+            "Explain type erasure at a basic level."
+        ],
+        practice: "Create an ArrayList<String> and a generic Box<T> class that can store different types of values."
+    },
+    {
+        objectives: [
+            "Understand static binding and dynamic dispatch.",
+            "Distinguish method hiding from method overriding.",
+            "Predict which method Java executes."
+        ],
+        practice: "Create a parent and child class with both static and overridden instance methods. Predict their outputs."
+    },
+    {
+        objectives: [
+            "Understand the difference between == and equals().",
+            "Learn why hashCode() matters.",
+            "Understand how HashSet uses equals() and hashCode()."
+        ],
+        practice: "Create a Student class that considers two students with the same name equal. Override both equals() and hashCode()."
+    }
+];
 
 
-// 2. CONNECT JAVASCRIPT TO THE HTML PAGE
-// getElementById() finds an HTML element using its id attribute.
+//Lesson quizes
+const LESSON_QUIZZES = [
+    [
+        { q: "Which of these is a Java primitive type?", options: ["String", "Integer", "int", "ArrayList"], answer: 2, explanation: "int is a primitive type. String, Integer, and ArrayList are reference types." },
+        { q: "Which statement about Java is correct?", options: ["Every value is an object.", "Java requires declared variable types.", "Variables never have types.", "Java uses Python's dynamic typing."], answer: 1, explanation: "Java is statically typed, meaning variables have declared types." },
+        { q: "Which is a reference type?", options: ["boolean", "double", "char", "String"], answer: 3, explanation: "String is a class, so String variables hold object references." }
+    ],
+    [
+        { q: "How does Java pass arguments to methods?", options: ["Always by reference", "Always by value", "Only primitives by value", "It depends on the method"], answer: 1, explanation: "Java always passes arguments by value. For objects, the copied value is a reference." },
+        { q: "What happens when a method modifies an ArrayList passed to it?", options: ["The original list can change.", "The original list is automatically copied.", "The program always crashes.", "The list becomes null."], answer: 0, explanation: "The copied reference points to the same object, so the method can modify it." },
+        { q: "What happens when a method reassigns its object parameter?", options: ["The caller's variable is reassigned.", "The original object is deleted.", "Only the local parameter is reassigned.", "Java throws an exception."], answer: 2, explanation: "The method changes its own copy of the reference, not the caller's reference." }
+    ],
+    [
+        { q: "Which Java type is immutable?", options: ["ArrayList", "String", "StringBuilder", "Array"], answer: 1, explanation: "String objects cannot be modified after they are created." },
+        { q: "What does numbers.add(4) do to an ArrayList?", options: ["Creates a completely unrelated list.", "Modifies the existing list.", "Makes the list immutable.", "Deletes the list."], answer: 1, explanation: "ArrayList is mutable, so add() changes the existing object." },
+        { q: "What does word.toUpperCase() do?", options: ["Changes the original String.", "Deletes the original String.", "Returns a new String.", "Converts the String into an int."], answer: 2, explanation: "String methods return a new String because String objects are immutable." }
+    ],
+    [
+        { q: "What defines a block in Java?", options: ["Parentheses", "Curly braces", "Quotation marks", "Semicolons"], answer: 1, explanation: "Curly braces define blocks of code and their scope." },
+        { q: "Can you access a local variable declared inside an if block outside that block?", options: ["Yes, always", "Only if it is an int", "No", "Only in static methods"], answer: 2, explanation: "A variable declared inside a block is only accessible within that block." },
+        { q: "What does Python use to organize code blocks?", options: ["Curly braces", "Indentation", "Semicolons", "Access modifiers"], answer: 1, explanation: "Python uses indentation to define blocks." }
+    ],
+    [
+        { q: "What is the default value of an int instance field?", options: ["null", "1", "0", "Undefined"], answer: 2, explanation: "Java initializes int instance fields to 0." },
+        { q: "What is the default value of a reference-type instance field?", options: ["0", "false", "null", "An empty object"], answer: 2, explanation: "Reference fields default to null." },
+        { q: "Can a local variable be used before it is initialized?", options: ["Yes", "No", "Only if it is an int", "Only in a constructor"], answer: 1, explanation: "Java requires local variables to be definitely assigned before use." }
+    ],
+    [
+        { q: "What is the result of 5 / 2 when both operands are integers?", options: ["2", "2.5", "3", "An error"], answer: 0, explanation: "Integer division discards the fractional portion." },
+        { q: "Which expression produces a floating-point division result?", options: ["5 / 2", "(double) 5 / 2", "5 % 2", "5 * 2"], answer: 1, explanation: "Casting one operand to double makes the division floating-point." },
+        { q: "Which type is generally used for decimal values with double precision?", options: ["int", "boolean", "double", "char"], answer: 2, explanation: "double is Java's standard double-precision floating-point type." }
+    ],
+    [
+        { q: "What is method overloading?", options: ["Using the same method name with different parameter lists", "Creating two classes with the same name", "Changing a method's return type only", "Calling a method repeatedly"], answer: 0, explanation: "Overloaded methods share a name but have different parameter lists." },
+        { q: "Can two methods differ only by return type?", options: ["Yes", "No", "Only if both are static", "Only in subclasses"], answer: 1, explanation: "Java cannot distinguish overloaded methods using only their return types." },
+        { q: "What helps Java choose an overloaded method?", options: ["The method's comments", "The parameter types and arguments", "The variable's name", "The order of methods in the file"], answer: 1, explanation: "The compiler selects a compatible overload based on the arguments and method signatures." }
+    ],
+    [
+        { q: "What must you do with a checked exception?", options: ["Ignore it", "Catch it or declare it", "Convert it into a String", "Make the method static"], answer: 1, explanation: "Java requires checked exceptions to be caught or declared with throws." },
+        { q: "Is NullPointerException checked or unchecked?", options: ["Checked", "Unchecked", "Neither", "Both"], answer: 1, explanation: "NullPointerException is a RuntimeException and is unchecked." },
+        { q: "What does throws do in a method declaration?", options: ["Handles an exception automatically", "Declares an exception the method may pass to its caller", "Prevents all exceptions", "Restarts the method"], answer: 1, explanation: "throws declares exceptions that callers may need to handle." }
+    ],
+    [
+        { q: "Which keyword establishes class inheritance in Java?", options: ["inherits", "extends", "super", "implements"], answer: 1, explanation: "A class uses extends to inherit from another class." },
+        { q: "What does super() call inside a constructor?", options: ["The current object's method", "The parent-class constructor", "A static method", "The main method"], answer: 1, explanation: "super() invokes a superclass constructor." },
+        { q: "Can a subclass directly access a private field declared in its parent?", options: ["Yes, always", "No", "Only if the field is static", "Only from main"], answer: 1, explanation: "Private fields cannot be accessed directly by subclasses. A parent class can expose appropriate methods instead." }
+    ],
+    [
+        { q: "What does a static variable belong to?", options: ["One individual object", "The class", "A constructor only", "A method parameter"], answer: 1, explanation: "A static variable belongs to the class and is shared across its instances." },
+        { q: "Can a static method directly access an instance variable?", options: ["Yes, always", "No, not without an object reference", "Only if it is public", "Only in main"], answer: 1, explanation: "A static method has no implicit this object, so it needs an object reference to access instance members." },
+        { q: "Which is the usual way to call a static method?", options: ["ClassName.methodName()", "this.methodName()", "new methodName()", "super.methodName()"], answer: 0, explanation: "Calling a static method through its class name makes its class-level behavior clear." }
+    ],
+    [
+        { q: "What does @Override do?", options: ["Creates a new class", "Tells the compiler a method is intended to override a parent method", "Makes a method static", "Prevents inheritance"], answer: 1, explanation: "@Override helps the compiler detect mistakes in intended method overrides." },
+        { q: "What happens when a child class overrides an instance method?", options: ["The parent method is deleted.", "The child implementation can run for a child object.", "The method becomes static.", "The program cannot compile."], answer: 1, explanation: "Java uses dynamic dispatch to select the overridden method based on the actual object." },
+        { q: "Can an override change the method's parameter types?", options: ["Yes, that is always overriding.", "No, changing parameters creates an overload instead.", "Only for static methods.", "Only for constructors."], answer: 1, explanation: "An override must have a compatible signature. Changing parameters generally creates an overload." }
+    ],
+    [
+        { q: "Why use ArrayList<String>?", options: ["It allows every type.", "It enforces String elements at compile time.", "It makes the list immutable.", "It prevents all runtime errors."], answer: 1, explanation: "Generics let the compiler check that only compatible values are added." },
+        { q: "What is type erasure?", options: ["Deleting all objects", "Removing generic type parameters from most runtime representations", "Removing methods during compilation", "Converting Java into Python"], answer: 1, explanation: "Java generally erases generic type parameters when compiling to bytecode." },
+        { q: "Which check is legal?", options: ["obj instanceof ArrayList<String>", "obj instanceof ArrayList<?>", "obj instanceof T<String>", "obj instanceof String<Integer>"], answer: 1, explanation: "ArrayList<?> is reifiable, so it can be used with instanceof." }
+    ],
+    [
+        { q: "Are static methods overridden in Java?", options: ["Yes", "No, they are hidden", "Only in interfaces", "Only when public"], answer: 1, explanation: "Static methods are hidden, not overridden." },
+        { q: "What determines which overridden instance method runs?", options: ["The actual object's class", "The variable's name", "The source file name", "The reference's declared type only"], answer: 0, explanation: "Dynamic dispatch chooses an overridden instance method using the actual object type at runtime." },
+        { q: "Animal animal = new Dog(); animal.speak(); Which implementation runs if Dog overrides speak()?", options: ["Animal's implementation", "Dog's implementation", "Both", "Neither"], answer: 1, explanation: "The actual object is a Dog, so dynamic dispatch selects Dog's overridden method." }
+    ],
+    [
+        { q: "What does == compare for object references?", options: ["Whether their fields match", "Whether they refer to the same object", "Whether their hash codes match", "Whether their classes have the same name"], answer: 1, explanation: "For references, == checks object identity." },
+        { q: "What is equals() commonly used for?", options: ["Comparing logical equality", "Creating objects", "Converting objects to integers", "Finding a class's parent"], answer: 0, explanation: "equals() can be overridden to define when two objects should be considered logically equal." },
+        { q: "If a.equals(b) is true, what must be true?", options: ["a and b must be the same object", "Their hash codes must be equal", "Their hash codes must be different", "They must have different classes"], answer: 1, explanation: "The equals/hashCode contract requires equal objects to have equal hash codes." }
+    ]
+];
+
+//Page Elements + Progress
+
 const lessonList = document.getElementById("content");
 const navigation = document.getElementById("nav");
 
+const STORAGE_KEY = "pythonJavaLearningProgress";
 
-
-// 3. PYTHON EXECUTION ENVIRONMENT
-// Pyodide runs a Python environment
-// inside the browser using WebAssembly.
-// Once Pyodide loads, JavaScript can ask it to execute Python
-// code without sending that Python code to a separate server.
-let pyodide = null;
-async function initializePython() {
-    
+function loadProgress() {
     try {
-        // Load the Python environment.
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+    } catch (error) {
+        return {};
+    }
+}
+
+let progress = loadProgress();
+
+function saveProgress() {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    } catch (error) {
+        console.warn("Could not save learning progress:", error);
+    }
+}
+
+function isCompleted(index) {
+    return progress[index]?.completed === true;
+}
+
+function completedCount() {
+    return TRAPS.filter((trap, index) => isCompleted(index)).length;
+}
+
+function updateProgressDisplay() {
+    const count = completedCount();
+    const percentage = Math.round((count / TRAPS.length) * 100);
+
+    const countElement = document.getElementById("progress-count");
+    const barElement = document.getElementById("course-progress-bar");
+    const percentElement = document.getElementById("progress-percent");
+
+    if (countElement) {
+        countElement.textContent = `${count} of ${TRAPS.length} lessons completed`;
+    }
+
+    if (barElement) {
+        barElement.style.width = `${percentage}%`;
+    }
+
+    if (percentElement) {
+        percentElement.textContent = `${percentage}%`;
+    }
+
+    document.querySelectorAll(".module-progress").forEach(element => {
+        const start = Number(element.dataset.start);
+        const end = Number(element.dataset.end);
+
+        let completed = 0;
+
+        for (let i = start; i < end; i++) {
+            if (isCompleted(i)) completed++;
+        }
+
+        element.textContent = `${completed}/${end - start} completed`;
+    });
+
+    document.querySelectorAll(".module-lesson-link").forEach(link => {
+        const index = Number(link.dataset.lessonIndex);
+        const status = link.querySelector(".nav-status");
+
+        if (status) {
+            status.textContent = isCompleted(index) ? "✓" : "";
+        }
+
+        link.classList.toggle("completed", isCompleted(index));
+    });
+
+    document.querySelectorAll(".lesson-card").forEach(card => {
+    const index = Number(card.id.replace("lesson-", ""));
+    const status = card.querySelector(".lesson-status");
+
+    if (status) {
+        status.textContent = isCompleted(index)
+            ? "✓ Completed"
+            : "Not completed";
+
+        status.classList.toggle("completed", isCompleted(index));
+    }
+});
+}
+
+
+//Python Execution
+
+let pyodide = null;
+
+async function initializePython() {
+    try {
         pyodide = await loadPyodide();
-
         console.log("Python environment is ready");
-
     } catch (error) {
         console.error("Failed to initialize Python:", error);
     }
 }
 
-// Start initializing Python when this script runs.
 initializePython();
 
 
+//Helper funcs
 
-// 4. CREATE HTML ELEMENTS WITH JAVASCRIPT
-// This helper function creates an HTML element.
 function createElement(tag, text = "") {
     const element = document.createElement(tag);
     element.textContent = text;
-
     return element;
 }
 
-
-// 5. DISPLAY PROGRAM OUTPUT
-// This function displays a program's output inside an HTML
-// output area.
 function showOutput(element, output) {
-
     element.textContent = output;
 }
 
 
+//Run Python
 
-
-// 6. RUN PYTHON CODE
-// This function takes Python code from an editor, executes it
-// through Pyodide, and displays the result.
 async function runPython(source, outputElement, runButton) {
-
     if (!pyodide) {
-        showOutput(
-            outputElement,
-            "Python is still loading. Please try again shortly."
-        );
+        showOutput(outputElement, "Python is still loading. Please try again shortly.");
         return;
     }
 
-    // Disable the Run button while the program executes.
-    if (runButton) {
-        runButton.disabled = true;
-    }
+    if (runButton) runButton.disabled = true;
 
-    // Collect Ouput
     let output = "";
 
     try {
-        // Redirect Python's print() output into JavaScript
-        // variable instead of the browser console.
         pyodide.setStdout({
-            //batched property provides a callback function that Pyodide invokes when output is available.
-            batched: (text) => {
-                //append text to output
+            batched: text => {
                 output += text + "\n";
             }
         });
 
-        // Execute the student's Python code.
         const result = await pyodide.runPythonAsync(source);
 
-        if (result != undefined) {
+        if (result !== undefined && result !== null) {
             output += String(result);
         }
 
-        // Display the captured output.
         showOutput(outputElement, output || "Program finished with no output.");
-
     } catch (error) {
-        // If the Python code has a syntax error or encounters
-        // another exception, display the error to the student.
         showOutput(outputElement, "Error: " + error.message);
-
     } finally {
-        // Re-enable the Run button
-        if (runButton) {
-            runButton.disabled = false;
-        }
+        if (runButton) runButton.disabled = false;
     }
 }
 
 
-
-// 7. RUN JAVA CODE
-// Java is not being executed
-// directly inside the browser by this function.
-// The code is sent to a remote Java execution service
-// using fetch(). The service compiles and runs the Java code
-// and sends the results back.
+//Run Java
 
 async function runJava(source, outputElement, runButton) {
-    // Disable the Run button while Java executes.
-    if (runButton) {
-        runButton.disabled = true;
-    }
+    if (runButton) runButton.disabled = true;
 
-    // Show a message while the code is being processed.
     showOutput(outputElement, "Compiling and running Java...");
 
     try {
-        // Send the Java code to Judge0's API.
         const response = await fetch(
             "https://ce.judge0.com/submissions?base64_encoded=false&wait=true",
             {
@@ -683,16 +936,11 @@ async function runJava(source, outputElement, runButton) {
             }
         );
 
-        // Convert Judge0's JSON response into a JavaScript object.
         const result = await response.json();
 
-        // Handle HTTP errors from the execution service.
         if (!response.ok) {
-            throw new Error(
-                result.message || `Judge0 returned HTTP ${response.status}`
-            );
+            throw new Error(result.message || `Judge0 returned HTTP ${response.status}`);
         }
-
 
         const output =
             result.stdout ||
@@ -702,274 +950,519 @@ async function runJava(source, outputElement, runButton) {
             result.status?.description ||
             "Program finished with no output.";
 
-        // Display the result, including compilation or runtime errors.
         showOutput(outputElement, output);
-
     } catch (error) {
-        // Handle network errors or problems reaching Judge0.
-        showOutput(
-            outputElement,
-            "Unable to run Java: " + error.message
-        );
-
+        showOutput(outputElement, "Unable to run Java: " + error.message);
     } finally {
-        // re enable Run Button
-        if (runButton) {
-            runButton.disabled = false;
-        }
+        if (runButton) runButton.disabled = false;
     }
 }
 
 
+// ============================================================
+// 8. CODE EDITOR PANELS
+// ============================================================
 
-
-// 8. BUILD A CODE EDITOR PANEL
-// This function creates the interactive panel students use
-// to view, edit, copy, reset, and execute example code.
 function createCodePanel(language, initialCode) {
-
-    // Create the main container for this code panel.
     const panel = document.createElement("div");
-    panel.className = "code-panel";
+    panel.className = `code-panel ${language}-panel`;
 
-    // Create a text area that allows students to edit the code.
+    const heading = createElement(
+        "h3",
+        language === "python" ? "Python" : "Java"
+    );
+    heading.className = "code-panel-heading";
+
     const editor = document.createElement("textarea");
     editor.className = "code-editor";
     editor.value = initialCode;
+    editor.spellcheck = false;
+    editor.setAttribute("aria-label", `${language} code editor`);
 
-    // Create the Run button.
-    const runButton = createElement("button", "Run");
-    runButton.className = "run-button";
+    const actions = document.createElement("div");
+    actions.className = "code-actions";
 
-    // Create the Copy button.
+    const runButton = createElement("button", "▶ Run");
+    runButton.className = "btn run";
+
     const copyButton = createElement("button", "Copy");
-    copyButton.className = "copy-button";
+    copyButton.className = "btn";
 
-    // Create the Reset button.
     const resetButton = createElement("button", "Reset");
-    resetButton.className = "reset-button";
+    resetButton.className = "btn";
 
-    // Create a place to display output or errors.
+    const outputBox = document.createElement("div");
+    outputBox.className = "output";
+
+    const outputHeading = createElement("div", "OUTPUT");
+    outputHeading.className = "output-heading";
+
     const outputElement = document.createElement("pre");
-    outputElement.className = "code-output";
     outputElement.textContent = "Run the code to see its output.";
 
+    outputBox.append(outputHeading, outputElement);
 
-    // RUN BUTTON
     runButton.addEventListener("click", () => {
-
-        // Read the code currently in the editor.
-        const source = editor.value;
-
-        // Choose the correct language
         if (language === "python") {
-            runPython(source, outputElement, runButton);
-        } else if (language === "java") {
-            runJava(source, outputElement, runButton);
+            runPython(editor.value, outputElement, runButton);
+        } else {
+            runJava(editor.value, outputElement, runButton);
         }
     });
 
-
-    // COPY BUTTON
     copyButton.addEventListener("click", async () => {
         try {
             await navigator.clipboard.writeText(editor.value);
-
             copyButton.textContent = "Copied!";
 
             setTimeout(() => {
                 copyButton.textContent = "Copy";
             }, 1500);
-
         } catch (error) {
             showOutput(outputElement, "Unable to copy code: " + error.message);
         }
     });
 
-
-    // RESET BUTTON
-    // Restore the original example code.
     resetButton.addEventListener("click", () => {
         editor.value = initialCode;
-        outputElement.textContent = "Code reset. Run the code to see its output.";
+        showOutput(outputElement, "Code reset. Run the code to see its output.");
     });
 
-
-    // KEYBOARD SHORTCUTS
-    editor.addEventListener("keydown", (event) => {
-
-        //Tab Shortcut
+    editor.addEventListener("keydown", event => {
         if (event.key === "Tab") {
             event.preventDefault();
-
-            const start = editor.selectionStart;
-            const end = editor.selectionEnd;
-
-            // Replace the selected text, if any, with four spaces.
             editor.setRangeText(
                 "    ",
-                start,
-                end,
+                editor.selectionStart,
+                editor.selectionEnd,
                 "end"
             );
         }
 
-        //Listener
-        if (
-            event.key === "Enter" &&
-            (event.metaKey || event.ctrlKey)
-        ) {
+        if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
             event.preventDefault();
             runButton.click();
         }
     });
 
+    actions.append(runButton, copyButton, resetButton);
+    panel.append(heading, editor, actions, outputBox);
 
-    // ASSEMBLE THE PANEL
-    // Append each element to the panel.
-    panel.appendChild(editor);
-    panel.appendChild(runButton);
-    panel.appendChild(copyButton);
-    panel.appendChild(resetButton);
-    panel.appendChild(outputElement);
-
-    // Return the completed panel so it can be added to a lesson.
     return panel;
 }
 
 
+//Lesson quiz
 
-// 9. RENDER A LESSON CARD
-function renderTrap(trap, index) {
+function renderLessonQuiz(index) {
+    const quiz = LESSON_QUIZZES[index];
 
-    // Create the main lesson card.
+    const section = document.createElement("section");
+    section.className = "lesson-quiz";
+
+    const heading = createElement("h3", "Knowledge Check");
+    const intro = createElement(
+        "p",
+        "Answer all three questions. You need at least two correct answers to complete this lesson."
+    );
+
+    section.append(heading, intro);
+
+    const questionElements = [];
+
+    quiz.forEach((question, questionIndex) => {
+        const questionBox = document.createElement("div");
+        questionBox.className = "quiz-question";
+
+        const questionTitle = createElement(
+            "h4",
+            `${questionIndex + 1}. ${question.q}`
+        );
+
+        const options = document.createElement("div");
+        options.className = "lesson-quiz-options";
+
+        question.options.forEach((option, optionIndex) => {
+            const label = document.createElement("label");
+            label.className = "lesson-quiz-option";
+
+            const radio = document.createElement("input");
+            radio.type = "radio";
+            radio.name = `lesson-${index}-question-${questionIndex}`;
+            radio.value = optionIndex;
+
+            const text = createElement("span", option);
+
+            label.append(radio, text);
+            options.appendChild(label);
+        });
+
+        const feedback = document.createElement("p");
+        feedback.className = "question-feedback";
+        feedback.hidden = true;
+
+        questionBox.append(questionTitle, options, feedback);
+        section.appendChild(questionBox);
+
+        questionElements.push({
+            box: questionBox,
+            options,
+            feedback
+        });
+    });
+
+    const submitButton = createElement("button", "Check Answers");
+    submitButton.className = "btn run quiz-submit";
+
+    const result = document.createElement("div");
+    result.className = "quiz-result";
+    result.hidden = true;
+
+    section.append(submitButton, result);
+
+    submitButton.addEventListener("click", () => {
+        let score = 0;
+        let answered = 0;
+
+        questionElements.forEach((item, questionIndex) => {
+            const selected = item.options.querySelector("input:checked");
+
+            if (!selected) {
+                item.box.classList.add("unanswered");
+                return;
+            }
+
+            answered++;
+
+            const selectedAnswer = Number(selected.value);
+            const correctAnswer = quiz[questionIndex].answer;
+            const isCorrect = selectedAnswer === correctAnswer;
+
+            if (isCorrect) score++;
+
+            item.box.classList.remove("unanswered");
+            item.feedback.hidden = false;
+            item.feedback.textContent =
+                (isCorrect ? "Correct! " : `Incorrect. Correct answer: ${quiz[questionIndex].options[correctAnswer]}. `) +
+                quiz[questionIndex].explanation;
+
+            item.feedback.className =
+                `question-feedback ${isCorrect ? "correct" : "incorrect"}`;
+
+            item.options.querySelectorAll("input").forEach(input => {
+                input.disabled = true;
+            });
+        });
+
+        if (answered !== quiz.length) {
+            result.hidden = false;
+            result.className = "quiz-result incomplete";
+            result.textContent = "Please answer all three questions before submitting.";
+            return;
+        }
+
+        const passed = score >= 2;
+
+        result.hidden = false;
+        result.className = `quiz-result ${passed ? "passed" : "failed"}`;
+        result.textContent = `You scored ${score} out of ${quiz.length}. ` +
+            (passed
+                ? "Lesson completed! You can move on to the next lesson."
+                : "You need at least 2 correct answers. Review the explanations and try again.");
+
+        if (passed) {
+            const oldBest = progress[index]?.bestScore || 0;
+
+            progress[index] = {
+                completed: true,
+                bestScore: Math.max(oldBest, score)
+            };
+
+            saveProgress();
+            updateProgressDisplay();
+
+            submitButton.disabled = true;
+            submitButton.textContent = "Lesson Completed";
+
+            const nextButton = createElement(
+                "a",
+                index === TRAPS.length - 1
+                    ? "Finish Learning Path →"
+                    : "Continue to Next Lesson →"
+            );
+
+            nextButton.className = "next-lesson-button";
+            nextButton.href = index === TRAPS.length - 1
+                ? "quiz.html"
+                : `#lesson-${index + 1}`;
+
+            result.appendChild(nextButton);
+} else {
+    const retryButton = createElement("button", "Try Quiz Again");
+    retryButton.className = "btn run quiz-submit";
+
+    retryButton.addEventListener("click", () => {
+        section.replaceWith(renderLessonQuiz(index));
+    });
+
+    submitButton.replaceWith(retryButton);
+}
+    });
+
+    // If the lesson was completed earlier show best score.
+    if (isCompleted(index)) {
+        const savedScore = progress[index].bestScore || 0;
+
+        const completedNote = createElement(
+            "p",
+            `Previously completed. Best score: ${savedScore}/3. You can retake this quiz to practice.`
+        );
+
+        completedNote.className = "completed-note";
+        section.insertBefore(completedNote, submitButton);
+    }
+
+    return section;
+}
+
+
+//Rendering
+
+function renderLesson(trap, index) {
+    const details = LESSON_DETAILS[index];
+
     const card = document.createElement("section");
     card.className = "lesson-card";
-
-    // Give each card a unique ID.
     card.id = `lesson-${index}`;
 
-    // Add the lesson title.
-    const title = createElement("h2", trap.title);
+    const header = document.createElement("div");
+    header.className = "lesson-header";
 
-    // Add the lesson description.
+    const lessonNumber = createElement("span", `LESSON ${index + 1}`);
+    lessonNumber.className = "lesson-number";
+
+    const status = createElement(
+        "span",
+        isCompleted(index) ? "✓ Completed" : "Not completed"
+    );
+    status.className = `lesson-status ${isCompleted(index) ? "completed" : ""}`;
+
+    header.append(lessonNumber, status);
+
+    const title = createElement("h2", trap.title);
     const description = createElement("p", trap.description);
 
-    // Create the Python editor panel
-    const pythonPanel = createCodePanel(
-        "python",
-        trap.pythonCode
+    const objectives = document.createElement("div");
+    objectives.className = "lesson-section";
+
+    objectives.appendChild(createElement("h3", "Learning Objectives"));
+
+    const objectiveList = document.createElement("ul");
+
+    details.objectives.forEach(objective => {
+        objectiveList.appendChild(createElement("li", objective));
+    });
+
+    objectives.appendChild(objectiveList);
+
+    const misconception = document.createElement("div");
+    misconception.className = "misconception";
+    misconception.appendChild(
+        createElement("strong", "Common misconception")
+    );
+    misconception.appendChild(createElement("p", trap.misconception));
+
+    const comparison = document.createElement("div");
+    comparison.className = "lesson-section";
+
+    comparison.appendChild(createElement("h3", "Compare Python and Java"));
+
+    const panels = document.createElement("div");
+    panels.className = "compare";
+
+    panels.append(
+        createCodePanel("python", trap.pythonCode),
+        createCodePanel("java", trap.javaCode)
     );
 
-    // Create the Java editor panel
-    const javaPanel = createCodePanel(
-        "java",
-        trap.javaCode
+    comparison.appendChild(panels);
+
+    const takeaway = document.createElement("div");
+    takeaway.className = "takeaway";
+    takeaway.appendChild(createElement("strong", "Key takeaway"));
+    takeaway.appendChild(createElement("p", trap.takeaway));
+
+    const practice = document.createElement("div");
+    practice.className = "practice-box";
+    practice.appendChild(createElement("h3", "Try It Yourself"));
+    practice.appendChild(createElement("p", details.practice));
+
+    const quiz = renderLessonQuiz(index);
+
+    const footer = document.createElement("div");
+    footer.className = "lesson-footer";
+
+    if (index > 0) {
+        const previous = createElement("a", "← Previous Lesson");
+        previous.href = `#lesson-${index - 1}`;
+        previous.className = "lesson-navigation-button";
+        footer.appendChild(previous);
+    }
+
+    if (index < TRAPS.length - 1) {
+        const next = createElement("a", "Next Lesson →");
+        next.href = `#lesson-${index + 1}`;
+        next.className = "lesson-navigation-button";
+        footer.appendChild(next);
+    } else {
+        const finalQuiz = createElement("a", "Take Final Coding Quiz →");
+        finalQuiz.href = "quiz.html";
+        finalQuiz.className = "lesson-navigation-button";
+        footer.appendChild(finalQuiz);
+    }
+
+    card.append(
+        header,
+        title,
+        description,
+        objectives,
+        misconception,
+        comparison,
+        takeaway,
+        practice,
+        quiz,
+        footer
     );
 
-    const misconception = createElement(
-    "p",
-    "Common misconception: " + trap.misconception
-    );
-
-    const takeaway = createElement(
-        "p",
-        "Key takeaway: " + trap.takeaway
-    );
-
-    // Add all the lesson components to the card.
-card.appendChild(title);
-card.appendChild(description);
-card.appendChild(misconception);
-card.appendChild(takeaway);
-card.appendChild(pythonPanel);
-card.appendChild(javaPanel);
-
-    // Return the finished card so it can be added to the page.
     return card;
 }
 
+//Building the page
 
+function renderCourseOverview() {
+    const overview = document.createElement("section");
+    overview.className = "course-overview";
 
+    const eyebrow = createElement("p", "YOUR LEARNING PATH");
+    eyebrow.className = "lesson-number";
 
+    const title = createElement("h2", "Learn Java by Understanding Python");
+    const description = createElement(
+        "p",
+        "Follow the four modules in order. Each lesson introduces a concept, compares Python and Java, gives you an opportunity to practice, and ends with a short quiz."
+    );
 
-// 10. GENERATE THE LESSONS AND NAVIGATION
+    const progressRow = document.createElement("div");
+    progressRow.className = "progress-row";
 
-// Make sure the HTML elements actually exist.
-if (!lessonList || !navigation) {
-    console.error("Could not find #content or #nav in index.html.");
-} else {
+    const count = createElement("span", "0 of 14 lessons completed");
+    count.id = "progress-count";
 
-    // Remove the original "Loading field guide..." message.
+    const percent = createElement("span", "0%");
+    percent.id = "progress-percent";
+
+    progressRow.append(count, percent);
+
+    const track = document.createElement("div");
+    track.className = "course-progress-track";
+
+    const bar = document.createElement("div");
+    bar.id = "course-progress-bar";
+    bar.className = "course-progress-bar";
+
+    track.appendChild(bar);
+
+    overview.append(eyebrow, title, description, progressRow, track);
+
+    lessonList.appendChild(overview);
+}
+
+function buildCourse() {
     lessonList.innerHTML = "";
-
-    // Clear any existing navigation links.
     navigation.innerHTML = "";
 
-    // Generate every lesson from the TRAPS array.
-    TRAPS.forEach((trap, index) => {
+    renderCourseOverview();
 
-        // Create a navigation link.
-        const navLink = createElement("a", trap.title);
-        navLink.href = `#lesson-${index}`;
-        navLink.className = "lesson-nav-link";
+    MODULES.forEach((module, moduleIndex) => {
+        const moduleGroup = document.createElement("div");
+        moduleGroup.className = "module-group";
 
-        // Add the link to the sidebar.
-        navigation.appendChild(navLink);
+        const moduleHeading = createElement("h3", module.title);
+        moduleHeading.className = "module-nav-heading";
 
-        // Generate the lesson card.
-        const card = renderTrap(trap, index);
+        const moduleProgress = createElement("span", "");
+        moduleProgress.className = "module-progress";
+        moduleProgress.dataset.start = module.start;
+        moduleProgress.dataset.end = module.end;
 
-        // Add the lesson to the main content.
-        lessonList.appendChild(card);
+        moduleHeading.appendChild(moduleProgress);
+        moduleGroup.appendChild(moduleHeading);
+
+        for (let index = module.start; index < module.end; index++) {
+            const trap = TRAPS[index];
+
+            const navLink = createElement("a", trap.title);
+            navLink.href = `#lesson-${index}`;
+            navLink.className = "lesson-nav-link module-lesson-link";
+            navLink.dataset.lessonIndex = index;
+
+            const navText = createElement("span", trap.title);
+            const navStatus = createElement(
+                "span",
+                isCompleted(index) ? "✓" : ""
+            );
+
+            navStatus.className = "nav-status";
+
+            navLink.innerHTML = "";
+            navLink.append(navText, navStatus);
+            moduleGroup.appendChild(navLink);
+
+            lessonList.appendChild(renderLesson(trap, index));
+        }
+
+        navigation.appendChild(moduleGroup);
+    });
+
+    updateProgressDisplay();
+}
+
+
+//Highlight current lesson
+
+let lessonObserver = null;
+
+function observeLessons() {
+    if (!("IntersectionObserver" in window)) return;
+
+    if (lessonObserver) {
+        lessonObserver.disconnect();
+    }
+
+    lessonObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+
+            const index = Number(entry.target.id.replace("lesson-", ""));
+
+            document.querySelectorAll(".module-lesson-link").forEach(link => {
+                link.classList.toggle(
+                    "active",
+                    Number(link.dataset.lessonIndex) === index
+                );
+            });
+        });
+    }, {
+        threshold: 0.2,
+        rootMargin: "-10% 0px -55% 0px"
+    });
+
+    document.querySelectorAll(".lesson-card").forEach(card => {
+        lessonObserver.observe(card);
     });
 }
 
 
-
-
-// 11. HIGHLIGHT THE CURRENT LESSON
-// IntersectionObserver lets JavaScript detect when an element
-// enters or leaves the visible part of the page.
-const observer = new IntersectionObserver((entries) => {
-
-    // An observer can report multiple elements at once.
-    entries.forEach((entry) => {
-
-        // Only update the navigation when a lesson becomes
-        // visible according to the observer's settings.
-        if (entry.isIntersecting) {
-
-            // Find the navigation link for this lesson.
-            const index = TRAPS.findIndex(
-                (trap, i) => `lesson-${i}` === entry.target.id
-            );
-
-            // Get all navigation links.
-            const navLinks = document.querySelectorAll(
-                ".lesson-nav-link"
-            );
-
-            // Remove the active class from every link.
-            navLinks.forEach((link) => {
-                link.classList.remove("active");
-            });
-
-            // Highlight the link that matches the visible lesson.
-            if (index !== -1 && navLinks[index]) {
-                navLinks[index].classList.add("active");
-            }
-        }
-    });
-
-}, {
-    // A lesson is considered for highlighting when it occupies
-    // a meaningful portion of the visible page.
-    threshold: 0.3
-});
-
-
-// Start observing every lesson card.
-document.querySelectorAll(".lesson-card").forEach((card) => {
-    observer.observe(card);
-});
+//Commence Learning
+buildCourse();
+observeLessons();
