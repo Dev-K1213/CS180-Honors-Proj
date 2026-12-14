@@ -1,7 +1,4 @@
 //Lesson data:
-// Each object in this array represents one Python-to-Java
-// programming concept that students can learn about.
-//
 // Each lesson contain information this info:
 // - title: The name of the concept
 // - description: An explanation of the concept
@@ -538,7 +535,7 @@ public class Main {
 
 ];
 
-//LEARNING PATH DATA
+//Learning path
 
 const MODULES = [
     {
@@ -959,9 +956,8 @@ async function runJava(source, outputElement, runButton) {
 }
 
 
-// ============================================================
-// 8. CODE EDITOR PANELS
-// ============================================================
+
+//Code editor panels
 
 function createCodePanel(language, initialCode) {
     const panel = document.createElement("div");
